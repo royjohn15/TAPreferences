@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TA Course Preference Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+            max-width: 680px;
+            width: 100%;
+            padding: 50px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 1.75em;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 40px;
+            font-size: 0.95em;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .form-group:nth-child(6) { animation-delay: 0.6s; }
+        .form-group:nth-child(7) { animation-delay: 0.7s; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .required {
+            color: #ef4444;
+            margin-left: 2px;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: all 0.2s ease;
+            background: white;
+            color: #1f2937;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%233b82f6' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        select:disabled {
+            background-color: #f9fafb;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+            font-family: inherit;
+        }
+
+        .section-title {
+            font-size: 1.1em;
+            color: #111827;
+            margin: 36px 0 8px 0;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .optional-label {
+            color: #9ca3af;
+            font-size: 0.85em;
+            font-weight: normal;
+            margin-left: 6px;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85em;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.3s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 32px;
+            letter-spacing: 0.01em;
+        }
+
+        .submit-btn:hover {
+            background: #2d2d2d;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            color: #166534;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid #bbf7d0;
+            animation: slideIn 0.5s ease-out;
+            font-size: 0.95em;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            animation: fadeInOverlay 0.3s ease-out;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes fadeInOverlay {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideInModal 0.3s ease-out;
+        }
+
+        @keyframes slideInModal {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 24px 30px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-header h2 {
+            font-size: 1.4em;
+            color: #1a1a1a;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .modal-header p {
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .preview-section {
+            margin-bottom: 24px;
+        }
+
+        .preview-section-title {
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .preview-item {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .preview-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-label {
+            font-weight: 500;
+            color: #6b7280;
+            min-width: 140px;
+            font-size: 0.9em;
+        }
+
+        .preview-value {
+            color: #1f2937;
+            flex: 1;
+            font-size: 0.9em;
+        }
+
+        .modal-actions {
+            padding: 20px 30px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .modal-btn-cancel {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .modal-btn-cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .modal-btn-confirm {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .modal-btn-confirm:hover {
+            background: #2d2d2d;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-btn-confirm:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .preference-number {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #4b5563;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            font-size: 0.8em;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .section-title {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TA Course Preference Form</h1>
+        <p class="subtitle">Jan - May 2026 Semester</p>
+
+        <form id="courseForm">
+            <div class="form-group">
+                <label for="name">
+                    Full Name <span class="required">*</span>
+                </label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                <div class="error-message" id="nameError">Please enter your name</div>
+            </div>
+
+            <div class="form-group">
+                <label for="rollNumber">
+                    Roll Number <span class="required">*</span>
+                </label>
+                <input type="text" id="rollNumber" name="rollNumber" required placeholder="Enter your roll number">
+                <div class="error-message" id="rollNumberError">Please enter your roll number</div>
+            </div>
+
+            <div class="section-title">Course Preferences</div>
+            <p class="subtitle" style="margin-top: -10px; margin-bottom: 20px;">Select 3 different courses in order of preference</p>
+
+            <div class="form-group">
+                <label for="course1">
+                    <span class="preference-number">1</span> First Preference <span class="required">*</span>
+                </label>
+                <select id="course1" name="course1" required>
+                    <option value="">-- Select a course --</option>
+                </select>
+                <div class="error-message" id="course1Error">Please select a course</div>
+            </div>
+
+            <div class="form-group">
+                <label for="course2">
+                    <span class="preference-number">2</span> Second Preference <span class="required">*</span>
+                </label>
+                <select id="course2" name="course2" required>
+                    <option value="">-- Select a course --</option>
+                </select>
+                <div class="error-message" id="course2Error">Please select a different course</div>
+            </div>
+
+            <div class="form-group">
+                <label for="course3">
+                    <span class="preference-number">3</span> Third Preference <span class="required">*</span>
+                </label>
+                <select id="course3" name="course3" required>
+                    <option value="">-- Select a course --</option>
+                </select>
+                <div class="error-message" id="course3Error">Please select a different course</div>
+            </div>
+
+            <div class="section-title">Lab Preferences</div>
+            <p class="subtitle" style="margin-top: -10px; margin-bottom: 20px;">Select 3 different labs in order of preference</p>
+
+            <div class="form-group">
+                <label for="lab1">
+                    <span class="preference-number">1</span> First Lab Preference <span class="required">*</span>
+                </label>
+                <select id="lab1" name="lab1" required>
+                    <option value="">-- Select a lab --</option>
+                </select>
+                <div class="error-message" id="lab1Error">Please select a lab</div>
+            </div>
+
+            <div class="form-group">
+                <label for="lab2">
+                    <span class="preference-number">2</span> Second Lab Preference <span class="required">*</span>
+                </label>
+                <select id="lab2" name="lab2" required>
+                    <option value="">-- Select a lab --</option>
+                </select>
+                <div class="error-message" id="lab2Error">Please select a different lab</div>
+            </div>
+
+            <div class="form-group">
+                <label for="lab3">
+                    <span class="preference-number">3</span> Third Lab Preference <span class="required">*</span>
+                </label>
+                <select id="lab3" name="lab3" required>
+                    <option value="">-- Select a lab --</option>
+                </select>
+                <div class="error-message" id="lab3Error">Please select a different lab</div>
+            </div>
+
+            <div class="form-group">
+                <label for="remarks">
+                    Additional Remarks <span class="optional-label">(Optional)</span>
+                </label>
+                <textarea id="remarks" name="remarks" placeholder="Any additional comments or preferences..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Preferences</button>
+
+            <div class="success-message" id="successMessage">
+                Thank you! Your TA preferences have been submitted successfully.
+            </div>
+        </form>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Confirm Your Submission</h2>
+                <p>Please review your preferences before submitting</p>
+            </div>
+            <div class="modal-body">
+                <div class="preview-section">
+                    <div class="preview-section-title">Personal Information</div>
+                    <div class="preview-item">
+                        <span class="preview-label">Name:</span>
+                        <span class="preview-value" id="previewName"></span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">Roll Number:</span>
+                        <span class="preview-value" id="previewRollNumber"></span>
+                    </div>
+                </div>
+
+                <div class="preview-section">
+                    <div class="preview-section-title">Course Preferences</div>
+                    <div class="preview-item">
+                        <span class="preview-label">1st Preference:</span>
+                        <span class="preview-value" id="previewCourse1"></span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">2nd Preference:</span>
+                        <span class="preview-value" id="previewCourse2"></span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">3rd Preference:</span>
+                        <span class="preview-value" id="previewCourse3"></span>
+                    </div>
+                </div>
+
+                <div class="preview-section">
+                    <div class="preview-section-title">Lab Preferences</div>
+                    <div class="preview-item">
+                        <span class="preview-label">1st Preference:</span>
+                        <span class="preview-value" id="previewLab1"></span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">2nd Preference:</span>
+                        <span class="preview-value" id="previewLab2"></span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">3rd Preference:</span>
+                        <span class="preview-value" id="previewLab3"></span>
+                    </div>
+                </div>
+
+                <div class="preview-section" id="remarksSection">
+                    <div class="preview-section-title">Additional Remarks</div>
+                    <div class="preview-item">
+                        <span class="preview-value" id="previewRemarks"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn modal-btn-cancel" id="cancelBtn">Go Back</button>
+                <button type="button" class="modal-btn modal-btn-confirm" id="confirmBtn">Confirm & Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Course data
+        const courses = [
+            {"CourseNo":"EP2210","CourseName":"Principles of Quantum Mechanics","Category":"Theory"},
+            {"CourseNo":"EP3100","CourseName":"Atomic & Molecular Spectroscopy","Category":"Theory"},
+            {"CourseNo":"EP3190","CourseName":"Engineering Physics Lab II","Category":"Lab"},
+            {"CourseNo":"EP3220","CourseName":"Solid State Physics","Category":"Theory"},
+            {"CourseNo":"EP3291","CourseName":"Engineering Physics Lab IV","Category":"Lab"},
+            {"CourseNo":"ID5841","CourseName":"Quantum Computing Lab","Category":"Lab"},
+            {"CourseNo":"ID5843","CourseName":"Experimental techniques for quantum computation and metrology","Category":"Theory"},
+            {"CourseNo":"PH1010","CourseName":"Physics I","Category":"Theory"},
+            {"CourseNo":"PH1020","CourseName":"Physics II","Category":"Theory"},
+            {"CourseNo":"PH1030","CourseName":"Physics Laboratory I","Category":"Lab"},
+            {"CourseNo":"PH1040","CourseName":"Physics Laboratory II","Category":"Lab"},
+            {"CourseNo":"PH2070","CourseName":"Introduction to Biological Physics","Category":"Theory"},
+            {"CourseNo":"PH2080","CourseName":"Physics Lab IV","Category":"Lab"},
+            {"CourseNo":"PH5020","CourseName":"Electromagnetic Theory","Category":"Theory"},
+            {"CourseNo":"PH5080","CourseName":"Statistical Physics","Category":"Theory"},
+            {"CourseNo":"PH5120","CourseName":"Physics Lab II (PG)","Category":"Lab"},
+            {"CourseNo":"PH5160","CourseName":"Condensed Matter Physics I","Category":"Theory"},
+            {"CourseNo":"PH5170","CourseName":"Quantum Mechanics II","Category":"Theory"},
+            {"CourseNo":"PH5211","CourseName":"High Energy Physics","Category":"Theory"},
+            {"CourseNo":"PH5250","CourseName":"Advanced Electronics & Lab","Category":"Lab"},
+            {"CourseNo":"PH5340","CourseName":"Dielectric,Magnetic &Optical Materials","Category":"Theory"},
+            {"CourseNo":"PH5350","CourseName":"Laboratory for Physical Property Measurement and Transducer / Sensor Element Characteristics of Func","Category":"Lab"},
+            {"CourseNo":"PH5462","CourseName":"Magnetism in Solids","Category":"Theory"},
+            {"CourseNo":"PH5480","CourseName":"Quantum Field Theory - 1","Category":"Theory"},
+            {"CourseNo":"PH5500","CourseName":"Dynamical Systems","Category":"Theory"},
+            {"CourseNo":"PH5590","CourseName":"Microwave Physics","Category":"Theory"},
+            {"CourseNo":"PH5620","CourseName":"Coherent and  Quantum Optics","Category":"Theory"},
+            {"CourseNo":"PH5680","CourseName":"Superconductivity & Its Applications","Category":"Theory"},
+            {"CourseNo":"PH5720","CourseName":"Numerical Methods and Programming Lab","Category":"Lab"},
+            {"CourseNo":"PH5730","CourseName":"Methods of Computational Physics","Category":"Theory"},
+            {"CourseNo":"PH5800","CourseName":"Classical Physics","Category":"Theory"},
+            {"CourseNo":"PH5810","CourseName":"Introduction to Softmatter Physics","Category":"Theory"},
+            {"CourseNo":"PH5811","CourseName":"Advanced Particle Physics","Category":"Theory"},
+            {"CourseNo":"PH5813","CourseName":"Principles of Nanophotonics","Category":"Theory"},
+            {"CourseNo":"PH5816","CourseName":"Physics of Active and Living Matter (PALM)","Category":"Theory"},
+            {"CourseNo":"PH5825","CourseName":"Quantum Physics","Category":"Theory"},
+            {"CourseNo":"PH5842","CourseName":"Advanced topics in Quantum Computation and Quantum Information","Category":"Theory"},
+            {"CourseNo":"PH5875","CourseName":"Advanced General Relativity","Category":"Theory"},
+            {"CourseNo":"PH5890","CourseName":"Ultrafast lasers and Applications","Category":"Theory"},
+            {"CourseNo":"PH6011","CourseName":"Nanomaterials and Nanotechnology","Category":"Theory"},
+            {"CourseNo":"PH6012","CourseName":"Fundamentals of Semiconductor Physics and Devices","Category":"Theory"},
+            {"CourseNo":"PH6013","CourseName":"Functional Materials Sensors and Transducers","Category":"Theory"},
+            {"CourseNo":"PH6015","CourseName":"Advanced Materials and Nanotechnology Lab","Category":"Lab"},
+            {"CourseNo":"PH6021","CourseName":"Introduction to Research","Category":"Theory"},
+            {"CourseNo":"PH6022","CourseName":"Introduction to Nanoscience","Category":"Theory"},
+            {"CourseNo":"PH6999","CourseName":"Special Topics in Physics","Category":"Theory"},
+            {"CourseNo":"PH7080","CourseName":"Foundations in Theoretical Physics","Category":"Theory"},
+            {"CourseNo":"PH7090","CourseName":"Foundations in Experiemntal Physics","Category":"Theory"},
+            {"CourseNo":"PH7999","CourseName":"Special Topics in Physics","Category":"Theory"}
+        ];
+
+        // Separate courses by category
+        const theoryCourses = courses.filter(c => c.Category === 'Theory');
+        const labCourses = courses.filter(c => c.Category === 'Lab');
+
+        // Populate course dropdowns
+        const courseSelects = ['course1', 'course2', 'course3'];
+        courseSelects.forEach(selectId => {
+            const select = document.getElementById(selectId);
+            theoryCourses.forEach(course => {
+                const option = document.createElement('option');
+                option.value = `${course.CourseNo} - ${course.CourseName}`;
+                option.textContent = `${course.CourseNo} - ${course.CourseName}`;
+                select.appendChild(option);
+            });
+        });
+
+        // Populate lab dropdowns
+        const labSelects = ['lab1', 'lab2', 'lab3'];
+        labSelects.forEach(selectId => {
+            const select = document.getElementById(selectId);
+            labCourses.forEach(course => {
+                const option = document.createElement('option');
+                option.value = `${course.CourseNo} - ${course.CourseName}`;
+                option.textContent = `${course.CourseNo} - ${course.CourseName}`;
+                select.appendChild(option);
+            });
+        });
+
+        // Validation function
+        function validateForm() {
+            let isValid = true;
+
+            // Hide all error messages
+            document.querySelectorAll('.error-message').forEach(msg => msg.classList.remove('show'));
+
+            // Validate name
+            const name = document.getElementById('name').value.trim();
+            if (!name) {
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate roll number
+            const rollNumber = document.getElementById('rollNumber').value.trim();
+            if (!rollNumber) {
+                document.getElementById('rollNumberError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate courses
+            const courseValues = courseSelects.map(id => document.getElementById(id).value);
+            courseSelects.forEach((id, index) => {
+                const value = courseValues[index];
+                if (!value) {
+                    document.getElementById(`${id}Error`).classList.add('show');
+                    isValid = false;
+                } else if (courseValues.indexOf(value) !== index) {
+                    document.getElementById(`${id}Error`).textContent = 'This course has already been selected';
+                    document.getElementById(`${id}Error`).classList.add('show');
+                    isValid = false;
+                }
+            });
+
+            // Validate labs
+            const labValues = labSelects.map(id => document.getElementById(id).value);
+            labSelects.forEach((id, index) => {
+                const value = labValues[index];
+                if (!value) {
+                    document.getElementById(`${id}Error`).textContent = 'Please select a lab';
+                    document.getElementById(`${id}Error`).classList.add('show');
+                    isValid = false;
+                } else if (labValues.indexOf(value) !== index) {
+                    document.getElementById(`${id}Error`).textContent = 'This lab has already been selected';
+                    document.getElementById(`${id}Error`).classList.add('show');
+                    isValid = false;
+                }
+            });
+
+            return isValid;
+        }
+
+        // Form submission
+        document.getElementById('courseForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            // Show confirmation modal with preview
+            showConfirmationModal();
+        });
+
+        // Show confirmation modal
+        function showConfirmationModal() {
+            // Populate preview with form data
+            document.getElementById('previewName').textContent = document.getElementById('name').value.trim();
+            document.getElementById('previewRollNumber').textContent = document.getElementById('rollNumber').value.trim();
+            document.getElementById('previewCourse1').textContent = document.getElementById('course1').value;
+            document.getElementById('previewCourse2').textContent = document.getElementById('course2').value;
+            document.getElementById('previewCourse3').textContent = document.getElementById('course3').value;
+            document.getElementById('previewLab1').textContent = document.getElementById('lab1').value;
+            document.getElementById('previewLab2').textContent = document.getElementById('lab2').value;
+            document.getElementById('previewLab3').textContent = document.getElementById('lab3').value;
+            
+            const remarks = document.getElementById('remarks').value.trim();
+            const remarksSection = document.getElementById('remarksSection');
+            if (remarks) {
+                document.getElementById('previewRemarks').textContent = remarks;
+                remarksSection.style.display = 'block';
+            } else {
+                remarksSection.style.display = 'none';
+            }
+
+            // Show modal
+            document.getElementById('modalOverlay').classList.add('show');
+        }
+
+        // Cancel button - close modal
+        document.getElementById('cancelBtn').addEventListener('click', function() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+
+        // Confirm button - submit form
+        document.getElementById('confirmBtn').addEventListener('click', async function() {
+            const confirmBtn = this;
+            const submitBtn = document.getElementById('submitBtn');
+            
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = 'Submitting...';
+
+            // Prepare data
+            const formData = {
+                timestamp: new Date().toISOString(),
+                name: document.getElementById('name').value.trim(),
+                rollNumber: document.getElementById('rollNumber').value.trim(),
+                course1: document.getElementById('course1').value,
+                course2: document.getElementById('course2').value,
+                course3: document.getElementById('course3').value,
+                lab1: document.getElementById('lab1').value,
+                lab2: document.getElementById('lab2').value,
+                lab3: document.getElementById('lab3').value,
+                remarks: document.getElementById('remarks').value.trim() || 'N/A'
+            };
+
+            try {
+                // Replace this URL with your Google Apps Script Web App URL
+                const scriptURL = 'https://script.google.com/macros/s/AKfycbw0CRhvfcdbJu41p7AVEht1NT9l3WN2_4Mr7ROFWikbSgh28iwgDYzDAkpsTYkdVxqf2Q/exec';
+                
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                // Close modal
+                document.getElementById('modalOverlay').classList.remove('show');
+
+                // Show success message
+                document.getElementById('successMessage').classList.add('show');
+                document.getElementById('courseForm').reset();
+                
+                // Scroll to success message
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.remove('show');
+                }, 5000);
+
+            } catch (error) {
+                alert('An error occurred. Please try again or contact the administrator.');
+                console.error('Error:', error);
+                document.getElementById('modalOverlay').classList.remove('show');
+            } finally {
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = 'Confirm & Submit';
+            }
+        });
+
+        // Real-time validation feedback
+        courseSelects.forEach(id => {
+            document.getElementById(id).addEventListener('change', function() {
+                const errorMsg = document.getElementById(`${id}Error`);
+                errorMsg.classList.remove('show');
+            });
+        });
+
+        labSelects.forEach(id => {
+            document.getElementById(id).addEventListener('change', function() {
+                const errorMsg = document.getElementById(`${id}Error`);
+                errorMsg.classList.remove('show');
+            });
+        });
+
+        document.getElementById('name').addEventListener('input', function() {
+            document.getElementById('nameError').classList.remove('show');
+        });
+
+        document.getElementById('rollNumber').addEventListener('input', function() {
+            document.getElementById('rollNumberError').classList.remove('show');
+        });
+    </script>
+</body>
+</html>
